@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1239b5">
+<title>Venkataramana Kiranam – Bill of Supply</title>
+<style>
+:root{--blue:#1239b5;--pale:#eef2ff;--ink:#172033;--line:#d7ddeb;--bg:#f3f5f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:var(--blue);color:white;padding:16px}header h1{font-size:18px;margin:0 0 4px}header p{font-size:12px;margin:0}
+main{max-width:820px;margin:14px auto;padding:0 12px 30px}.notice{background:#fff8e6;border:1px solid #ead49b;border-radius:9px;padding:11px;font-size:12px;line-height:1.45;margin-bottom:12px}
+.tabs{display:flex;gap:8px;margin:12px 0}.tab{flex:1;border:1px solid #ccd4e5;background:white;color:var(--blue);border-radius:9px;padding:11px;font-weight:bold}.tab.active{background:var(--blue);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}h2{font-size:16px;margin:0 0 10px}.hint{font-size:12px;color:#667085;line-height:1.4;margin:0 0 10px}
+label{display:block;font-size:12px;font-weight:bold;margin:9px 0 4px}input,textarea{width:100%;padding:10px;border:1px solid #cbd3e0;border-radius:7px;font:14px Arial;background:#fff;color:#172033}textarea{min-height:55px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:0;border-radius:8px;padding:11px 13px;font-weight:bold;cursor:pointer}.primary{background:var(--blue);color:white;width:100%}.secondary{background:#edf1ff;color:var(--blue);width:100%}.danger{background:#fff0f0;color:#9d2020;padding:7px 9px;font-size:12px}
+.item{border:1px solid #d7deef;border-radius:9px;padding:10px;margin:9px 0}.itemhead{display:flex;align-items:center;justify-content:space-between;color:var(--blue);font-weight:bold}.itemgrid{display:grid;grid-template-columns:1.5fr .8fr .8fr .9fr;gap:7px}.itemgrid label{font-size:11px}.totalrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hidden{display:none!important}.smallnote{font-size:11px;color:#697386;line-height:1.45}
+@media(max-width:560px){.itemgrid{grid-template-columns:1fr 1fr}.itemgrid>div:first-child{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}}
+#paper{display:none}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:white!important}
+ header,main{display:none!important}#paper{display:block!important}
+ .sheet{width:210mm;height:297mm;position:relative;margin:0;background:white;color:#092fae;font-family:Arial,sans-serif;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .outer{position:absolute;left:2.25%;top:1.25%;width:95.5%;height:95.1%;border:1.05mm solid #1239b5}
+ .topline{position:absolute;left:4%;right:4%;top:2.05%;height:3.3%;display:grid;grid-template-columns:1.15fr .85fr 1fr;align-items:center;font-size:3.7mm;font-weight:bold}
+ .topline div:nth-child(2){text-align:center}.topline div:nth-child(3){text-align:right}
+ .head{position:absolute;left:4%;right:4%;top:5.35%;text-align:center}
+ .head .business{font:bold 6.1mm Georgia,serif;white-space:nowrap}
+ .head .address{font:bold 4.25mm Georgia,serif;margin-top:1mm;white-space:nowrap}
+ .head .shop{font:bold 6mm Georgia,serif;margin-top:1.6mm}
+ .details{position:absolute;left:4%;right:4%;top:12.6%;height:12.0%;font-size:4.25mm}
+ .detailtop{height:23%;display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+ .detailtop .serial{font:bold 10mm Georgia,serif;color:#a52a39;margin-left:4mm}
+ .drow{height:25.5%;display:flex;align-items:center;border-bottom:.32mm solid #1239b5;white-space:nowrap}
+ .drow:last-child{border:0;justify-content:space-between}
+ .drow strong{margin-right:2mm}
+ .billtable{position:absolute;left:4%;right:4%;top:24.8%;height:53.4%;width:92%;border-collapse:collapse;table-layout:fixed;font-size:4.05mm}
+ .billtable th,.billtable td{border:.34mm solid #1239b5;padding:0 1.5mm}
+ .billtable thead{height:6.5%}.billtable th{text-align:center;font-weight:bold;line-height:1.06}
+ .billtable th:nth-child(1){width:11.5%}.billtable th:nth-child(2){width:38.2%}.billtable th:nth-child(3){width:12.5%}.billtable th:nth-child(4){width:13.2%}.billtable th:nth-child(5){width:16.5%}.billtable th:nth-child(6){width:8.1%}
+ .billtable tbody tr{height:5.45%}
+ .billtable td:nth-child(1),.billtable td:nth-child(3),.billtable td:nth-child(4),.billtable td:nth-child(6){text-align:center}
+ .billtable td:nth-child(2){white-space:nowrap}.billtable td:nth-child(5){text-align:right}
+ .billtable tfoot{height:12%;font-size:5mm;font-weight:bold}
+ .billtable tfoot td{text-align:center}.billtable tfoot td:nth-last-child(2){text-align:right;white-space:nowrap}
+ .inwords{position:absolute;left:4%;right:4%;top:78.2%;height:3.5%;border:.34mm solid #1239b5;display:flex;align-items:center;padding:0 2mm;font-size:4mm;white-space:nowrap}
+ .cert{position:absolute;left:4%;right:4%;top:81.7%;height:3.3%;border:.34mm solid #1239b5;display:flex;align-items:center;padding:0 2mm;font-size:3.7mm;white-space:nowrap}
+ .bottom{position:absolute;left:4%;right:4%;top:85%;height:8.9%;border:.34mm solid #1239b5;display:flex}
+ .bankbox{width:54%;margin:1mm;border:.34mm solid #1239b5;border-radius:2mm;padding:1.3mm 2mm;display:flex;flex-direction:column;justify-content:center;font-size:3.9mm;line-height:1.55;white-space:nowrap}
+ .signbox{width:46%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;padding:3mm 2mm 1.5mm;font-size:3.6mm;font-weight:bold}
+ .signbox .auth{font-size:4.8mm;font-style:italic;font-weight:normal}
+}
+</style></head>
+<body>
+<header><h1>Venkataramana Kiranam – Invoice Generator</h1><p>Demo matching your father's bill layout</p></header>
+<main>
+<div class="notice"><b>Demo privacy:</b> GST, phone and bank details are not prefilled in this HTML. Enter them in Shop setup; they are saved only in this browser's local storage (not encrypted). Use sample/test details until you are comfortable with the setup.</div>
+<div class="tabs"><button class="tab active" id="billTab" onclick="tab('bill')">Invoice details</button><button class="tab" id="setupTab" onclick="tab('setup')">Shop setup</button></div>
+<section id="billPanel">
+<div class="panel"><h2>Bill details</h2><div class="grid"><div><label>Invoice number</label><input id="serial" value="456"></div><div><label>Date</label><input id="date" type="date"></div></div><label>Sri / Customer name</label><input id="buyer" placeholder="Customer name"><label>Address</label><input id="buyerAddress" placeholder="Customer address"><label>GST/UIN (optional)</label><input id="buyerGst" placeholder="Customer GST/UIN"></div>
+<div class="panel"><h2>Particulars – 15 rows</h2><p class="hint">The rows below are prefilled from the reference bill. Edit, add or remove rows for each new invoice.</p><div id="items"></div><button class="secondary" onclick="addRow()">+ Add item row</button></div>
+<div class="panel"><h2>Total and amount in words</h2><div class="totalrow"><div><label>Total amount (₹)</label><input id="manualTotal" inputmode="decimal" value="750000"></div><div><label>Amount in words</label><input id="words" value="Seven Lakh Fifty Thousand Only"></div></div><p class="smallnote">Total is editable to preserve the printed bill total. Please verify it against the item amounts before issuing a real invoice.</p><button class="primary" style="margin-top:12px" onclick="printBill()">Generate / Save PDF</button><p class="smallnote">Print: A4 · Portrait · 100% · no margins · disable browser headers and footers.</p></div>
+</section>
+<section id="setupPanel" class="hidden">
+<div class="panel"><h2>Shop details</h2><p class="hint">Enter the shop details once on this phone. They are kept in this browser, not in the invoice template's HTML source. Local storage is not encrypted.</p>
+<label>Business name</label><input id="business" value="VENKATARAMANA KIRANAM & GENERAL STORES">
+<label>Shop address line</label><input id="shopAddress" value="RTC Bus Stand Road, MAHABUBABAD, Dist: Mahabubabad.">
+<label>Shop name</label><input id="shopName" value="RAMUDU KIRANA SHOP">
+<div class="grid"><div><label>GST number</label><input id="gst" placeholder="Enter GST number"></div><div><label>Cell / Mobile</label><input id="mobile" placeholder="Enter mobile number"></div></div>
+<label>Bank name</label><input id="bank" placeholder="Enter bank name">
+<div class="grid"><div><label>A/C number</label><input id="account" placeholder="Enter account number"></div><div><label>IFSC code</label><input id="ifsc" placeholder="Enter IFSC code"></div></div>
+<button class="primary" style="margin-top:13px" onclick="saveSetup()">Save shop details on this phone</button><p id="saved" class="smallnote"></p>
+</div></section>
+</main>
+<div id="paper"><div class="sheet">
+<div class="outer"></div>
+<div class="topline"><div id="p-gst">GST No. :</div><div>Bill Of Supply</div><div id="p-mobile">Cell :</div></div>
+<div class="head"><div class="business" id="p-business">VENKATARAMANA KIRANAM &amp; GENERAL STORES</div><div class="address" id="p-shopAddress">RTC Bus Stand Road, MAHABUBABAD, Dist: Mahabubabad.</div><div class="shop" id="p-shopName">RAMUDU KIRANA SHOP</div></div>
+<div class="details"><div class="detailtop"><div>S. NO. : <span class="serial" id="p-serial">456</span></div><div>Date: <span id="p-date"></span></div></div><div class="drow"><strong>Sri.</strong><span id="p-buyer"></span></div><div class="drow"><strong>Address :</strong><span id="p-buyerAddress"></span></div><div class="drow"><span><strong>GST/UIN:</strong><span id="p-buyerGst"></span></span><strong>State : Telangana&nbsp;&nbsp; Code : 36</strong></div></div>
+<table class="billtable"><thead><tr><th>S. No.</th><th>PARTICULARS</th><th>Qty</th><th>Rate</th><th>AMOUNT<br>Rs.</th><th>Ps.</th></tr></thead><tbody id="p-rows"></tbody><tfoot><tr><td colspan="4">TOTAL</td><td id="p-total">7,50,000</td><td>00</td></tr></tfoot></table>
+<div class="inwords"><strong>Inwords. :</strong>&nbsp;<span id="p-words">Seven Lakh Fifty Thousand Only</span></div>
+<div class="cert">Rupeesonly)Certified that the Particulars given above are true and correct.</div>
+<div class="bottom"><div class="bankbox"><div>Bank Name : &nbsp;<span id="p-bank"></span></div><div>A/C No. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;<span id="p-account"></span></div><div>IFSC Code : &nbsp;<span id="p-ifsc"></span></div></div><div class="signbox"><div>For <span id="p-business2">VENKATARAMANA KIRANAM &amp; GENERAL STORES</span></div><div class="auth">Authorised Signature</div></div></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const defaults=[
+['Sugar bags','20','2800','56000'],['freedom oil','52 c/s','—','146935'],['Priya oils','52 c/s','—','110800'],['HUL stocks','50 Box','—','82085'],['All variety Dal bags','10 Bags','—','93615'],['Atta+Maida+Ravva+Bags','10 Bags','—','27817'],['All Dry fruits+Masalas','6 Bags','—','58927'],['Godrej +Dabur+ items','28 Box','—','73892'],['Britannia Biscuits','25 Box','—','27492'],['Colgate paste','5 Box','—','13696'],['General items','16 Bags','—','42112'],['Salt bags','10 Bags','—','5220'],['Haldi + Mirchi powder + Dhaniya','2 Bags','—','16894'],['Packing covers + items','1 Bag','—','8963'],['Chocolates + All extra','5 Pkgs','—','11992']
+];
+function tab(which){$('billPanel').classList.toggle('hidden',which!=='bill');$('setupPanel').classList.toggle('hidden',which!=='setup');$('billTab').classList.toggle('active',which==='bill');$('setupTab').classList.toggle('active',which==='setup')}
+function addRow(vals=['','','','']){let d=document.createElement('div');d.className='item';d.innerHTML='<div class="itemhead"><span>Item</span><button class="danger" type="button">Remove</button></div><div class="itemgrid"><div><label>Particulars</label><input class="part"></div><div><label>Qty</label><input class="qty"></div><div><label>Rate</label><input class="rate"></div><div><label>Amount (₹)</label><input class="amount" inputmode="decimal"></div></div>';d.querySelector('.danger').onclick=()=>{d.remove();renumber()};['part','qty','rate','amount'].forEach((c,i)=>d.querySelector('.'+c).value=vals[i]||'');$('items').appendChild(d);renumber()}
+function renumber(){[...$('items').children].forEach((e,i)=>e.querySelector('.itemhead span').textContent='Row '+(i+1))}
+function saveSetup(){let keys=['business','shopAddress','shopName','gst','mobile','bank','account','ifsc'],o={};keys.forEach(k=>o[k]=$(k).value.trim());localStorage.setItem('venkataramanaInvoiceSetup',JSON.stringify(o));$('saved').textContent='Saved on this phone/browser. Not encrypted.';applySetup()}
+function applySetup(){let o=JSON.parse(localStorage.getItem('venkataramanaInvoiceSetup')||'{}');Object.keys(o).forEach(k=>{if($(k)&&o[k])$(k).value=o[k]});$('p-business').textContent=$('business').value;$('p-business2').textContent=$('business').value;$('p-shopAddress').textContent=$('shopAddress').value;$('p-shopName').textContent=$('shopName').value;$('p-gst').textContent='GST No. : '+$('gst').value;$('p-mobile').textContent='Cell : '+$('mobile').value;$('p-bank').textContent=$('bank').value;$('p-account').textContent=$('account').value;$('p-ifsc').textContent=$('ifsc').value}
+function printBill(){applySetup();$('p-serial').textContent=$('serial').value;$('p-date').textContent=$('date').value?new Date($('date').value+'T00:00:00').toLocaleDateString('en-IN'):'';$('p-buyer').textContent=$('buyer').value;$('p-buyerAddress').textContent=$('buyerAddress').value;$('p-buyerGst').textContent=$('buyerGst').value;$('p-words').textContent=$('words').value;let body=$('p-rows');body.innerHTML='';[...$('items').children].forEach((e,i)=>{let vals=['part','qty','rate','amount'].map(c=>e.querySelector('.'+c).value.trim());if(vals.every(v=>!v))return;let tr=document.createElement('tr');[i+1,vals[0],vals[1],vals[2]||'—',vals[3]?Number(vals[3].replace(/,/g,'')).toLocaleString('en-IN'):'','00'].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});let t=Number($('manualTotal').value.replace(/,/g,''))||0;$('p-total').textContent=t.toLocaleString('en-IN');$('paper').style.display='block';window.print();setTimeout(()=>$('paper').style.display='none',900)}
+$('date').value=new Date().toISOString().slice(0,10);defaults.forEach(addRow);applySetup();
+</script></body></html>
